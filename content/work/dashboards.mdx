@@ -65,18 +65,12 @@ ECSI, a Global Payments company, services student loans for universities. Its cl
 
 Every answer started with a form. A client ordered a report, ECSI staff ran it in house, and the file arrived 24 hours later. A new question meant another delay.
 
-{/*
-  `wide` rather than the body column: at 680px the step labels in a
-  2232px-wide diagram fall below legible size.
-*/}
-
 <Figure
   src="/work/dashboards/report-order-workflow.png"
   alt="A four-step flow diagram on a dotted grid. Step 01, the client, is an online order form. Step 02, ECSI, is the report run in house. Step 03, 24 hours later, is the file uploaded. Step 04, the client again, is a wrong parameter, filled in orange. From it an orange dashed line labelled “Order again” loops back to the first step, returning the client to the order form."
   caption="One wrong parameter, and the 24-hour cycle started over."
   width="2232"
   height="492"
-  wide
 />
 
 Orders peaked at the start and end of each semester, when clients needed answers fastest and staff had the least time to give. In meetings the reports came apart: everyone brought a printout and the conversation scattered across different pages. Competitors had started shipping dashboards, and leadership made catching up a priority.
@@ -115,17 +109,11 @@ Each became a dashboard with one job. Everything else moved to self-serve ad hoc
 
 The rule: one dashboard, one story. Each screen makes a single argument instead of crowding every metric onto the page.
 
-{/*
-  `wide` rather than the body column: a full dashboard at 680px puts its
-  table figures below legible size.
-*/}
-
 <Figure
   src="/work/dashboards/dashboard-image-1.png"
   alt="The RecoveryDesk performance dashboard for Demo University. A dark left column lists the report areas under the product name: Performance, selected, then Agency scorecard, Inventory, Payment plans and Reports. The top bar holds the date, a “Find a student account” search, Print, notifications and the user menu. Under the title, the range reads Jun 2025 to May 2026 beside Fall, Spring, Summer, YTD and All presets, with All selected. Three figures follow: seasoned recovery rate 17.8%, down 0.7 points year on year; recovered to date $144K, 11.6% of placed; and placed in range $1.24M across 912 accounts. Below them, a triangle of cumulative recovery by placement month, Jun 2025 to May 2026 against months since placement, shades each cell from orange, behind peers, to blue, ahead of peers; the Aug and Dec 2025 rows are dimmed and marked low volume. A table of cash recovered by month starts beneath it."
   width="2304"
   height="1777"
-  wide
 />
 
 ### 3. Two rates, because there are two questions
@@ -134,17 +122,11 @@ A recovery rate answers either of two questions, and reading the wrong one gets 
 
 The headline is the seasoned rate, cohorts with six or more months to pay, which says how the program performs. Beside it sits the rate across everything placed, which says how much has come back so far. The gap between them is age, not performance, and the screen says so in a line that changes with the selected range. When nothing in range has six months of history, the seasoned figure shows an em dash rather than a number that would be read as a result.
 
-{/*
-  `wide` rather than the body column: the explanatory line in a 1485px-wide
-  strip falls to about 7px at 680px, and only reads at the wider measure.
-*/}
-
 <Figure
   src="/work/dashboards/dashboard-image-2.png"
   alt="RecoveryDesk’s three headline figures. Recovery rate, seasoned: 17.8%, with a tag reading down 0.7 points year on year. Recovered to date: $144K, 11.6% of placed. Placed in range: $1.24M, 912 accounts. Under the first figure, a note reads: “Two rates, two questions. 17.8% is the rate on cohorts with six or more months to pay: how the program performs. 11.6% is the rate across everything placed: how much has come back so far. The gap is age, not performance. 72% of dollars here were placed under six months ago.”"
   width="1485"
   height="322"
-  wide
 />
 
 ### 4. The triangle shades on distance from peers, not on the rate
@@ -153,17 +135,11 @@ A cohort’s raw rate is mostly a function of its age, and the column position a
 
 So color carries distance from the average at the same age: blue ahead of peers, orange behind. Cohorts under ten accounts move on a single payment, so they’re dimmed and excluded from the average that sets the scale. Where fewer than three cohorts have reached a given age, cells go neutral and say why, rather than shading a comparison that doesn’t exist yet.
 
-{/*
-  `wide` rather than the body column: at 680px the cell figures in a
-  1780px-wide table fall below legible size.
-*/}
-
 <Figure
   src="/work/dashboards/dashboard-image-3.png"
   alt="A table titled Cumulative recovery by placement month, with tabs for All months, selected, Milestone months and Recovery curves. Rows are placement months from Jun 2025 to May 2026, each with its account count and amount placed; columns are months since placement, 1 to 11, so the filled cells form a triangle that shortens toward the newest month. Each cell holds a cumulative recovery percentage, shaded blue where the cohort runs ahead of peers at the same age and orange where it runs behind. Sep 2025 runs deepest blue, from 6.6 in month 1 to 19.1 in month 8; Nov 2025 and Feb 2026 run deep orange. The Aug 2025 and Dec 2025 rows, 9 accounts and 1 account, are marked low volume and dimmed. The latest columns of Jun and Jul 2025 sit near white. May 2026, the current month, has no placements. A legend runs from behind peers in orange to ahead of peers in blue."
   width="1780"
   height="915"
-  wide
 />
 
 ### 5. The recommendation is the deliverable, and the exclusion is the story
@@ -174,17 +150,11 @@ Ties are tested, not eyeballed. Two overlapping confidence intervals look like a
 
 A compliance limit outranks a return. The highest-returning agency in the data is disqualified: it beats every other agency on gross recovery and fails the conduct thresholds, at 4.9 complaints per thousand against a contract limit of 3.0. That exclusion sits above the ranking, not in a footnote, with both limits drawn on gauges where the threshold is the midpoint of the track, so “how far over” reads the same way on both metrics.
 
-{/*
-  `wide` rather than the body column: at 680px the chart labels in a
-  2172px-wide screen fall below legible size.
-*/}
-
 <Figure
   src="/work/dashboards/dashboard-image-5.png"
   alt="RecoveryDesk’s Agency placement scorecard for Demo University, ranking agencies on all placements in the trailing 12 months. Three recommendations lead the page. First placement: Stonebridge Collections, 15.14% net back from 20.3% gross and a 25.5% fee. Second placement: Apex Credit Partners, 7.79% net back from 11.1% gross and a 30.0% fee. Third placement: Meridian Recovery, 3.58% net back from 5.9% gross and a 39.5% fee. Each is marked tied with another agency on net back and leading on present value. Beneath them, a flagged line reads: “Northgate Receivables excluded on compliance. Highest net back in all three tiers, so compliance gates rather than scores.” Beside it, two gauges with the limit at the midpoint of each track: complaints per 1,000 at 4.9 against 3.0, and dispute rate at 7.8% against 5.0%. Below, three bar charts of net back after contingency fee, one per tier, each with 95% intervals, the selected agency in blue and Northgate flagged and greyed at the top. Last, three scatter plots titled Speed vs. return plot recovery half-life in months against net back, with the selected agency labelled in blue and Northgate flagged as excluded."
   width="2172"
   height="1777"
-  wide
 />
 
 ### 6. One system replaced the style sheets
