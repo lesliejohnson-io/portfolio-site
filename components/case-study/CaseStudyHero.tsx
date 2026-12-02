@@ -34,7 +34,7 @@ export default function CaseStudyHero({
   const lift = glow ? "hero-glow" : "";
   const frame = bleed
     ? "aspect-[16/9] w-full sm:aspect-[2/1]"
-    : "aspect-[16/9] w-full overflow-hidden rounded-xl sm:aspect-[2/1]";
+    : "aspect-[16/9] w-full overflow-hidden rounded-lg sm:aspect-[2/1]";
 
   if (!src) {
     return (

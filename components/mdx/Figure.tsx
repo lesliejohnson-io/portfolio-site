@@ -119,8 +119,11 @@ export function Figure({
           No frame: the artwork carries its own edge, and a border around a
           photograph reads as a second, competing one. The figure fills the
           body column edge to edge unless `natural` says otherwise.
+
+          `rounded-lg` (8px) matches the case study hero's corners, so every visual
+          on the page shares one radius.
         */
-        className={natural ? "mx-auto block h-auto max-w-full" : "block w-full"}
+        className={`rounded-lg ${natural ? "mx-auto block h-auto max-w-full" : "block w-full"}`}
       />
 
       {caption && (
