@@ -96,25 +96,16 @@ function ShippedRow({ item, flip }: { item: WorkItem; flip: boolean }) {
       <div className={flip ? "md:order-1" : undefined}>
         {visual ? (
           /*
-            A fixed 5:3 frame so the two rows' images line up. A photograph
-            fills it (cover); a cut-out device mockup sits inside it on the
-            surface tint (contain), the way the reference card does.
+            A fixed 5:3 frame so every row's image is the same height. Every
+            image fills it (cover), cropped as needed, whatever its format.
           */
-          <div
-            className={`relative aspect-[5/3] overflow-hidden rounded-lg ${
-              visual.fit === "contain" ? "bg-surface" : ""
-            }`}
-          >
+          <div className="relative aspect-[5/3] overflow-hidden rounded-lg">
             <Image
               src={visual.src}
               alt={visual.alt}
               fill
               sizes="(min-width: 768px) 600px, 100vw"
-              className={
-                visual.fit === "contain"
-                  ? "object-contain p-[6%]"
-                  : "object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02] motion-reduce:transition-none"
-              }
+              className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02] motion-reduce:transition-none"
             />
           </div>
         ) : (
@@ -131,10 +122,6 @@ function ShippedRow({ item, flip }: { item: WorkItem; flip: boolean }) {
  * Which still the row shows: the `home.image` override if set, else the
  * study's own image visual. A video or live visual has no still here yet, so
  * the row shows the placeholder rather than guessing.
- *
- * Opaque formats (photographs) are cropped to fill the frame; a PNG or SVG is
- * treated as cut-out artwork and contained, so a device mockup is never
- * cropped through.
  */
 function homeVisual(item: WorkItem) {
   const home = item.home ?? {};
@@ -150,6 +137,5 @@ function homeVisual(item: WorkItem) {
   }
   if (!src) return null;
 
-  const fit = /\.(png|svg)$/i.test(src) ? "contain" : "cover";
-  return { src, alt: alt ?? "", fit } as const;
+  return { src, alt: alt ?? "" };
 }
