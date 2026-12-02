@@ -84,7 +84,7 @@ portfolio-site/
 │   └── work/
 │       ├── field-guide.mdx
 │       ├── common-project.mdx
-│       ├── client-portal.mdx
+│       ├── dashboards.mdx
 │       ├── synapse.mdx
 │       └── ecsi.mdx
 ├── lib/

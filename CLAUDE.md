@@ -46,7 +46,7 @@ Nav, left to right: **Home · Work · About · Resources**, then a **Contact** b
 
 Featured on home (frontmatter `featured: true`), in `order`:
 1. Field Guide (`field-guide.mdx`)
-2. Client Portal (`client-portal.mdx`)
+2. Client Portal (`dashboards.mdx`)
 
 On `/work` only: ECSI / Student Portal (`ecsi.mdx`, order 5).
 

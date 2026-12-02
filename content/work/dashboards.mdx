@@ -1,0 +1,236 @@
+---
+slug: "dashboards"
+layout: "v2"
+category: "Shipped work · Fintech"
+featured: true
+# The home row and /work fall back to the study's own title, summary and
+# visual, so a change in this file reaches every surface at once. Only the
+# outcome line is home-specific.
+home:
+  # All three from the copy's measure table.
+  outcome: "Flagship sales up 23% · Support calls down 38% · 20 staff hours a month back"
+order: 4
+# `name` renders nowhere in the current components. The demo product on
+# screen is RecoveryDesk.
+name: "dashboards"
+tag: "Shipped work · Fintech"
+role: "Sole Product Designer"
+title: "Dashboards that emptied the report queue and cut support calls 38%."
+who: "University administrators and financial officers who manage student loan portfolios at ECSI’s client institutions"
+what: "Self-serve financial dashboards replacing a 24-hour report order cycle"
+summary: "Clients ordered reports through a form and waited a day for the file. The re-order queue showed which five reports actually mattered. Those became self-serve dashboards."
+hero: "/work/dashboards/dashboards-hero.png"
+# A photograph rather than cut-out artwork: no band colour, and no glow,
+# since an opaque rectangle has no alpha silhouette for it to follow.
+heroGlow: false
+# `&heroAlt` is a YAML anchor. `visual.alt` below points back at it with
+# `*heroAlt`, so one description serves the hero and every row and card.
+heroAlt: &heroAlt "A meeting room, seen from behind a woman at a laptop. RecoveryDesk’s performance view for Demo University is projected on the wall and open on her laptop: three figures across the top — seasoned recovery rate 17.8%, recovered to date $144K, placed in range $1.24M — above a vintage triangle of cumulative recovery by placement month, its cells shaded blue and orange, and a table of cash recovered by month. Semester presets sit in the top right. Colleagues around the table face the projected screen."
+# The same picture as the hero, so the home row, the /work row and the
+# "Other case studies" card all show what the page itself leads with.
+visual:
+  type: "image"
+  src: "/work/dashboards/dashboards-hero.png"
+  alt: *heroAlt
+# The copy's measure table. No captions: the copy gives none, and none are
+# invented. Labels adapted from the table's "Measure | Result" pairs.
+stats:
+  - value: "23%"
+    label: "Increase in product sales"
+  - value: "38%"
+    label: "Fewer support calls"
+  # The unit sits beside the figure at the label's size, as on Field Guide.
+  - value: "20"
+    unit: "hrs/month"
+    label: "Staff time saved"
+---
+
+{/*
+  Rewritten 2026-12-02 from Leslie's ecsi-recoverydesk-case-study.md. This
+  page is now the source of truth for wording and structure. Copy is
+  Leslie's, used as written apart from curly quotes and apostrophes, with
+  bold lead-ins in Reflection promoted to h3s per CASE_STUDY_LAYOUT.md.
+
+  The previous hero (resolved-accounts-hero-transparent.png) and the KPI card
+  spec are no longer on the page: the new copy describes RecoveryDesk on
+  synthetic data, and neither image shows it. Both files are still on disk.
+
+  Visuals: the flow diagram is the one existing asset that matches the copy.
+  Every other screen is a [Visual: …] marker until the RecoveryDesk exports exist.
+*/}
+
+## Context
+
+ECSI, a Global Payments company, services student loans for universities. Its client platform served the administrators and financial officers managing those portfolios.
+
+Every answer started with a form. A client ordered a report, ECSI staff ran it in house, and the file arrived 24 hours later. A new question meant another delay.
+
+{/*
+  `wide` rather than the body column: at 680px the step labels in a
+  2232px-wide diagram fall below legible size.
+*/}
+
+<Figure
+  src="/work/dashboards/report-order-workflow.png"
+  alt="A four-step flow diagram on a dotted grid. Step 01, the client, is an online order form. Step 02, ECSI, is the report run in house. Step 03, 24 hours later, is the file uploaded. Step 04, the client again, is a wrong parameter, filled in orange. From it an orange dashed line labelled “Order again” loops back to the first step, returning the client to the order form."
+  caption="One wrong parameter, and the 24-hour cycle started over."
+  width="2232"
+  height="492"
+  wide
+/>
+
+Orders peaked at the start and end of each semester, when clients needed answers fastest and staff had the least time to give. In meetings the reports came apart: everyone brought a printout and the conversation scattered across different pages. Competitors had started shipping dashboards, and leadership made catching up a priority.
+
+**My role.** Sole designer, discovery through delivery, working with a PM, two client advisors, a marketing manager and two developers. The client advisors heard what clients wanted, and their relationships helped with discovery and testing. Discovery to first launch: about six weeks.
+
+**The data was already there. Clients couldn’t work with it or look at it together.**
+
+## Objective
+
+Put the data in clients’ hands. Dashboards refresh overnight as accounts reconcile, so each morning a client can filter, drill from totals to accounts, look up a single account, and put one shared view in front of the room.
+
+Three constraints shaped every decision:
+
+- **A legacy data model,** to design within rather than around.
+- **A corporate rebrand** that landed mid-project.
+- **Paper.** Reports still circulated in print, so every dashboard had to print cleanly.
+
+## Approach
+
+### 1. Start with what clients were already ordering
+
+Discovery drew on order history, reprint requests, support tickets, client interviews, and the client advisors. Testing included client staff, client leads, and internal staff.
+
+The reprints told the clearest story. A reprint was a client re-ordering a report they already had because one parameter was wrong, then waiting another 24 hours. I read that queue as research. It was a list, in the clients’ own behavior, of the questions the platform wasn’t letting them ask.
+
+The unit of scoping was the decision, not the screen. A dashboard covers one decision a client has to make, and carries as many arguments as that decision needs: the performance view holds two rates and the vintage triangle because judging a program takes all three.
+
+Testing moved two patterns. Primary navigation went to the left column, under the product name. Account lookup went to the top bar, available from every dashboard, because looking up one borrower is a search and not a destination, with Print beside it so the board packet comes off the live view.
+
+The range control stopped asking for dates. These clients work in terms. The first build used a date-range slider from a licensed library, in use mainly because ECSI had already paid for it: slow to drag, imprecise, and carrying a line of text telling users to slide the handles. A calendar picker replaced it, with presets based on each client’s need.
+
+### 2. Five reports carried most of the demand
+
+Each became a dashboard with one job. Everything else moved to self-serve ad hoc reports, off ECSI’s queue entirely. Account lookup was a day-one requirement; drill-down followed in a later release.
+
+The rule: one dashboard, one story. Each screen makes a single argument instead of crowding every metric onto the page.
+
+{/*
+  `wide` rather than the body column: a full dashboard at 680px puts its
+  table figures below legible size.
+*/}
+
+<Figure
+  src="/work/dashboards/dashboard-image-1.png"
+  alt="The RecoveryDesk performance dashboard for Demo University. A dark left column lists the report areas under the product name: Performance, selected, then Agency scorecard, Inventory, Payment plans and Reports. The top bar holds the date, a “Find a student account” search, Print, notifications and the user menu. Under the title, the range reads Jun 2025 to May 2026 beside Fall, Spring, Summer, YTD and All presets, with All selected. Three figures follow: seasoned recovery rate 17.8%, down 0.7 points year on year; recovered to date $144K, 11.6% of placed; and placed in range $1.24M across 912 accounts. Below them, a triangle of cumulative recovery by placement month, Jun 2025 to May 2026 against months since placement, shades each cell from orange, behind peers, to blue, ahead of peers; the Aug and Dec 2025 rows are dimmed and marked low volume. A table of cash recovered by month starts beneath it."
+  width="2304"
+  height="1777"
+  wide
+/>
+
+### 3. Two rates, because there are two questions
+
+A recovery rate answers either of two questions, and reading the wrong one gets a program defended or killed on the wrong evidence.
+
+The headline is the seasoned rate, cohorts with six or more months to pay, which says how the program performs. Beside it sits the rate across everything placed, which says how much has come back so far. The gap between them is age, not performance, and the screen says so in a line that changes with the selected range. When nothing in range has six months of history, the seasoned figure shows an em dash rather than a number that would be read as a result.
+
+{/*
+  `wide` rather than the body column: the explanatory line in a 1485px-wide
+  strip falls to about 7px at 680px, and only reads at the wider measure.
+*/}
+
+<Figure
+  src="/work/dashboards/dashboard-image-2.png"
+  alt="RecoveryDesk’s three headline figures. Recovery rate, seasoned: 17.8%, with a tag reading down 0.7 points year on year. Recovered to date: $144K, 11.6% of placed. Placed in range: $1.24M, 912 accounts. Under the first figure, a note reads: “Two rates, two questions. 17.8% is the rate on cohorts with six or more months to pay: how the program performs. 11.6% is the rate across everything placed: how much has come back so far. The gap is age, not performance. 72% of dollars here were placed under six months ago.”"
+  width="1485"
+  height="322"
+  wide
+/>
+
+### 4. The triangle shades on distance from peers, not on the rate
+
+A cohort’s raw rate is mostly a function of its age, and the column position already states that. Shading on the rate would spend the strongest visual signal on the one thing the layout already says.
+
+So color carries distance from the average at the same age: blue ahead of peers, orange behind. Cohorts under ten accounts move on a single payment, so they’re dimmed and excluded from the average that sets the scale. Where fewer than three cohorts have reached a given age, cells go neutral and say why, rather than shading a comparison that doesn’t exist yet.
+
+{/*
+  `wide` rather than the body column: at 680px the cell figures in a
+  1780px-wide table fall below legible size.
+*/}
+
+<Figure
+  src="/work/dashboards/dashboard-image-3.png"
+  alt="A table titled Cumulative recovery by placement month, with tabs for All months, selected, Milestone months and Recovery curves. Rows are placement months from Jun 2025 to May 2026, each with its account count and amount placed; columns are months since placement, 1 to 11, so the filled cells form a triangle that shortens toward the newest month. Each cell holds a cumulative recovery percentage, shaded blue where the cohort runs ahead of peers at the same age and orange where it runs behind. Sep 2025 runs deepest blue, from 6.6 in month 1 to 19.1 in month 8; Nov 2025 and Feb 2026 run deep orange. The Aug 2025 and Dec 2025 rows, 9 accounts and 1 account, are marked low volume and dimmed. The latest columns of Jun and Jul 2025 sit near white. May 2026, the current month, has no placements. A legend runs from behind peers in orange to ahead of peers in blue."
+  width="1780"
+  height="915"
+  wide
+/>
+
+### 5. The recommendation is the deliverable, and the exclusion is the story
+
+The agency scorecard doesn’t present six agencies and leave the reader to rank them. It recommends one per placement tier, on net back: what reaches the balance sheet after the contingency fee.
+
+Ties are tested, not eyeballed. Two overlapping confidence intervals look like a tie and often aren’t, so the screen runs a two-sample comparison against the leader. Where net back genuinely can’t separate two agencies, present value breaks the tie, discounting each recovery curve at 8% a year so speed is priced as money rather than bolted on as a second criterion.
+
+A compliance limit outranks a return. The highest-returning agency in the data is disqualified: it beats every other agency on gross recovery and fails the conduct thresholds, at 4.9 complaints per thousand against a contract limit of 3.0. That exclusion sits above the ranking, not in a footnote, with both limits drawn on gauges where the threshold is the midpoint of the track, so “how far over” reads the same way on both metrics.
+
+{/*
+  `wide` rather than the body column: at 680px the chart labels in a
+  2172px-wide screen fall below legible size.
+*/}
+
+<Figure
+  src="/work/dashboards/dashboard-image-5.png"
+  alt="RecoveryDesk’s Agency placement scorecard for Demo University, ranking agencies on all placements in the trailing 12 months. Three recommendations lead the page. First placement: Stonebridge Collections, 15.14% net back from 20.3% gross and a 25.5% fee. Second placement: Apex Credit Partners, 7.79% net back from 11.1% gross and a 30.0% fee. Third placement: Meridian Recovery, 3.58% net back from 5.9% gross and a 39.5% fee. Each is marked tied with another agency on net back and leading on present value. Beneath them, a flagged line reads: “Northgate Receivables excluded on compliance. Highest net back in all three tiers, so compliance gates rather than scores.” Beside it, two gauges with the limit at the midpoint of each track: complaints per 1,000 at 4.9 against 3.0, and dispute rate at 7.8% against 5.0%. Below, three bar charts of net back after contingency fee, one per tier, each with 95% intervals, the selected agency in blue and Northgate flagged and greyed at the top. Last, three scatter plots titled Speed vs. return plot recovery half-life in months against net back, with the selected agency labelled in blue and Northgate flagged as excluded."
+  width="2172"
+  height="1777"
+  wide
+/>
+
+### 6. One system replaced the style sheets
+
+On mobile the platform loaded outdated styles, and tracing it turned up so many conflicting style sheets that none could be trusted. The answer was a component library built in Axure, where interactions could be coded and tested before development, then built in Angular and documented in Storybook so design and code worked from one source.
+
+It paid off three ways. The rebrand changed once at the system level instead of page by page. Color and type combinations were verified accessible inside the system, so no screen needed a contrast audit after the fact. And because components arrived tested, each new screen was mostly assembly.
+
+*[Visual: The component library: a sheet of RecoveryDesk components (figure tiles, triangle cells, gauges, semester chips, lookup) with their states.]*
+
+### 7. Testing changed three core patterns
+
+Sessions included client staff, client leads and ECSI internal staff.
+
+**Navigation moved to the left column.** The first build ran the five report areas as tabs across the top. Eye-tracking showed users weren’t finding them and were looking somewhere else entirely. The problem was the mental model, not the labels. Retesting found where users expected navigation: the left column, directly under the product name. That’s where it went.
+
+**A calendar replaced the slider, and semesters replaced dates.** The date-range slider came from a licensed library in use mainly because ECSI had already paid for it. Dragging to a date was slow and imprecise, and it carried a line of text telling users to slide the handles. A control that ships with directions has already failed. A standard calendar picker took its place. The better fix was underneath it: these clients don’t think in date ranges, they think in terms. So the control leads with Fall, Spring and Summer presets alongside the calendar, and most of the time nobody opens the calendar at all.
+
+**Account lookup belongs everywhere.** Looking up one borrower is a search, not a destination, so lookup lives in the top bar, available from every dashboard, with Print beside it so the board packet comes off the live view.
+
+## Key decisions and trade-offs
+
+| Decision | Why | Result |
+| --- | --- | --- |
+| Self-serve dashboards over ordered reports | Every question cost a form and a 24-hour wait | Report orders stopped |
+| Five dashboards, everything else ad hoc | Five reports carried most of the demand | Clients ran one-offs themselves |
+| Seasoned rate as headline, raw rate beside it | One rate answers performance, the other answers cash to date | Neither question answered with the wrong number |
+| Shade the triangle on distance from peers | Raw rate mostly restates age, which the layout already shows | Color carries the comparison the layout can’t |
+| Recommend an agency, don’t rank six | The client’s decision is where to place next | The screen answers the question asked of it |
+| Compliance limit above the ranking | A conduct breach isn’t a trade-off against return | Highest-returning agency correctly excluded |
+| Navigation left, under the product name | Eye-tracking showed users missed the top tabs | Retesting confirmed where users looked |
+| Semester presets over the licensed slider | Slow, imprecise, unfamiliar; clients work in semesters | A known pattern, set to the unit they think in |
+| Account lookup in the top bar | Clients look up accounts from wherever they are | No navigating to a screen first |
+| One design system in Axure | Conflicting style sheets broke the mobile view | Rebrand applied once; accessibility verified in components |
+
+## Outcomes
+
+{/*
+  The copy closes on two paragraphs rather than a stat row, so StatRow is
+  left out here.
+*/}
+
+<h3 className="subhead-sm">For ECSI</h3>
+
+About 20 hours a month came back from running and uploading reports by hand, including during the semester rushes when staff were stretched thinnest. Support calls dropped 38%. The dashboards became a centerpiece of demos in new-client conversations, and flagship product sales rose 23%. And the component library absorbed a mid-project rebrand, carried its accessibility work inside it, and made every screen after the first faster to build and test.
+
+<h3 className="subhead-sm">For clients</h3>
+
+The 24-hour order cycle was gone: a client opened a dashboard and had the answer, against data refreshed overnight. Report orders stopped, and every client institution adopted the dashboards. Clients projected the dashboards in presentations instead of passing printouts. They could filter, drill down and look up an account without re-ordering anything. And where the screen takes a position, it shows what the position rests on and where the evidence runs out.
