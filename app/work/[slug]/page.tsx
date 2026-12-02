@@ -44,7 +44,6 @@ export default async function CaseStudyPage(props: PageProps<"/work/[slug]">) {
     study that leads with its scale rather than its results.
   */
   const stripStats = meta.stripStats ?? meta.stats;
-  const stripIsMeasured = !meta.stripStats;
 
   const body = (
     <MDXRemote
@@ -140,25 +139,6 @@ export default async function CaseStudyPage(props: PageProps<"/work/[slug]">) {
             /* Same measure as the body, so both stat rows line up with the text. */
             <div className="mx-auto mt-12 max-w-[680px] px-6">
               <StatRow stats={stripStats} showCaptions={false} />
-              {/*
-                The captions live with the Outcomes & Impact row, so the strip
-                links down to them rather than repeating them here. The link is
-                dropped when the strip is showing `stripStats`, because those
-                figures are the study's scale, not something measured.
-
-                It spans the row's full width rather than sitting inline at the
-                left, where it lines up under the first column and reads as a
-                note on that one figure. It covers every stat in the row.
-              */}
-              {stripIsMeasured && (
-                <a
-                  href="#how-we-measured"
-                  className="link-draw mt-6 flex w-full items-center gap-1 font-mono text-xs uppercase tracking-[0.06em] text-accent"
-                >
-                  See how we measured this
-                  <span aria-hidden="true">→</span>
-                </a>
-              )}
             </div>
           )}
 

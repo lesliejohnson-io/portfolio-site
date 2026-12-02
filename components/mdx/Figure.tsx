@@ -116,11 +116,12 @@ export function Figure({
           ...(natural ? { width: `${width}px` } : null),
         }}
         /*
-          No frame: the artwork carries its own edge, and a border around a
-          photograph reads as a second, competing one. The figure fills the
-          body column edge to edge unless `natural` says otherwise.
+          A 1px gray rule (`border-border`) and an 8px radius (`rounded-lg`),
+          the same frame as the case study hero, so every visual on the page
+          reads as one set. The figure fills the body column edge to edge
+          unless `natural` says otherwise.
         */
-        className={natural ? "mx-auto block h-auto max-w-full" : "block w-full"}
+        className={`rounded-lg border border-border ${natural ? "mx-auto block h-auto max-w-full" : "block w-full"}`}
       />
 
       {caption && (

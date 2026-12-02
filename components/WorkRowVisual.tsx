@@ -67,22 +67,19 @@ export default function WorkRowVisual({ visual }: { visual?: WorkVisual }) {
     : "h-full w-full object-cover";
 
   /*
-    A still needs no motion branch and no dark mat behind it. It is contained
-    rather than cropped: these are composed product shots with their own
-    margins and labels, and filling a 16:9 row frame with a wider export cuts
-    the edges off the thing the row is meant to show.
+    A still fills a fixed 16:9 frame, the same as the pending placeholder and
+    a clip, so every row and card is the same height. It is cropped (cover)
+    to fit, whatever the export's own proportions.
   */
   if (visual.type === "image") {
     return (
-      /*
-        No fixed frame: the still sets its own height from its aspect ratio.
-        Contained inside a 16:9 box the artwork sat letterboxed, so a radius
-        on the element rounded empty space while the artwork's own corners
-        stayed square. Sized to the image, the corners are the artwork's.
-      */
-      <div className="relative overflow-hidden rounded-lg">
+      <div className="relative aspect-video overflow-hidden rounded-lg">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={visual.src} alt={visual.alt ?? ""} className="block w-full" />
+        <img
+          src={visual.src}
+          alt={visual.alt ?? ""}
+          className="h-full w-full object-cover"
+        />
       </div>
     );
   }
