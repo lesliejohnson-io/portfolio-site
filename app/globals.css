@@ -1878,37 +1878,3 @@
   opacity: 0.6;
 }
 
-/*
-  Site footer: colophon left, copyright centred, icons right.
-
-  A 1fr / auto / 1fr grid keeps the copyright centred on the page: the two
-  outer columns always share the leftover space equally, however wide the
-  colophon or the icon row is. justify-between would centre it between the
-  other two items instead, which drifts off the page centre.
-
-  On phones the three stack, copyright first, then colophon, then icons.
-*/
-.footer-row {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1rem;
-}
-.footer-copyright {
-  order: -1;
-}
-@media (min-width: 768px) {
-  .footer-row {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-    gap: 1.5rem;
-  }
-  .footer-copyright {
-    order: 0;
-    text-align: center;
-  }
-  .footer-icons {
-    justify-self: end;
-  }
-}
