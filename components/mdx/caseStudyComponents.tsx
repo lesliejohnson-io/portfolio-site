@@ -7,6 +7,7 @@ import StatRow from "@/components/case-study/StatRow";
 import SurveyTimeline from "@/components/case-study/SurveyTimeline";
 import FatigueChart from "@/components/case-study/FatigueChart";
 import type { WorkItem } from "@/lib/work";
+import { slugify } from "@/lib/headings";
 
 /**
  * Paragraphs whose entire content is a `*[Visual: …]*` marker become a
@@ -57,6 +58,18 @@ function Placeholder({ children }: { children: React.ReactNode }) {
 }
 
 /**
+ * Section headings get an `id` from their own text, so the "On this page" nav
+ * (built from the same text with the same slugify) can link to them.
+ */
+function SectionHeading({ children, ...rest }: React.ComponentPropsWithoutRef<"h2">) {
+  return (
+    <h2 id={slugify(extractText(children))} {...rest}>
+      {children}
+    </h2>
+  );
+}
+
+/**
  * Takes the study's frontmatter so body components can read it — `<StatRow />`
  * renders the same `stats` as the strip under the hero, which keeps every
  * number written in exactly one place.
@@ -93,6 +106,7 @@ export function caseStudyComponents(
 ): MDXRemoteProps["components"] {
   return {
     p: Paragraph,
+    h2: SectionHeading,
     blockquote: CaseStudyBlockquote,
     a: CaseStudyLink,
     Figure,

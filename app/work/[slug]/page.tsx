@@ -10,6 +10,8 @@ import LogoStrip from "@/components/LogoStrip";
 import CaseStudyHero from "@/components/case-study/CaseStudyHero";
 import StatRow from "@/components/case-study/StatRow";
 import ScrollReveal from "@/components/case-study/ScrollReveal";
+import OnThisPage from "@/components/case-study/OnThisPage";
+import { getSectionHeadings } from "@/lib/headings";
 import RelatedStudies, {
   pickRelated,
 } from "@/components/case-study/RelatedStudies";
@@ -44,6 +46,7 @@ export default async function CaseStudyPage(props: PageProps<"/work/[slug]">) {
     study that leads with its scale rather than its results.
   */
   const stripStats = meta.stripStats ?? meta.stats;
+  const headings = getSectionHeadings(content);
 
   const body = (
     <MDXRemote
@@ -142,9 +145,25 @@ export default async function CaseStudyPage(props: PageProps<"/work/[slug]">) {
             </div>
           )}
 
-          <ScrollReveal className="prose-v2 mx-auto max-w-[680px] px-6 pb-4">
-            {body}
-          </ScrollReveal>
+          {/*
+            The "On this page" nav lives in the right gutter beside the body
+            column, not in a grid next to it, so the column stays centred
+            under the header exactly as before. The aside is absolutely
+            positioned to the column's full height, which gives the sticky
+            list inside it the whole body to travel down. Below 1280px the
+            gutter is too narrow for it, so it is not shown at all.
+          */}
+          <div className="relative mx-auto max-w-[680px]">
+            <ScrollReveal className="prose-v2 px-6 pb-4">{body}</ScrollReveal>
+
+            {headings.length > 1 && (
+              <aside className="absolute inset-y-0 left-full ml-10 hidden w-52 pt-20 xl:block">
+                <div className="sticky top-28">
+                  <OnThisPage headings={headings} />
+                </div>
+              </aside>
+            )}
+          </div>
         </article>
 
         <div className="mt-24 pb-24 sm:mt-32">
