@@ -20,9 +20,8 @@ export default function CaseStudyHero({
   pending?: string;
   /**
    * True when the hero sits on a band matching the artwork's own background.
-   * The frame then drops its border and rounding — both would draw a visible
-   * edge through a field that is meant to read as continuous — and the image
-   * is contained rather than cropped, so the composition stays intact.
+   * The image is then contained rather than cropped, so the composition
+   * stays intact against the band.
    */
   bleed?: boolean;
   /**
@@ -32,9 +31,10 @@ export default function CaseStudyHero({
   glow?: boolean;
 }) {
   const lift = glow ? "hero-glow" : "";
+  // Square corners and no border on the image itself, as on every visual.
   const frame = bleed
     ? "aspect-[16/9] w-full sm:aspect-[2/1]"
-    : "aspect-[16/9] w-full overflow-hidden rounded-lg sm:aspect-[2/1]";
+    : "aspect-[16/9] w-full overflow-hidden sm:aspect-[2/1]";
 
   if (!src) {
     return (
@@ -60,7 +60,7 @@ export default function CaseStudyHero({
         playsInline
         aria-label={alt}
         src={src}
-        className={`${frame} ${lift} border border-border bg-video-mat object-cover`}
+        className={`${frame} ${lift} bg-video-mat object-cover`}
       />
     );
   }
@@ -71,7 +71,7 @@ export default function CaseStudyHero({
       src={src}
       alt={alt ?? ""}
       className={`${frame} ${lift} ${
-        bleed ? "object-contain" : "border border-border object-cover"
+        bleed ? "object-contain" : "object-cover"
       }`}
     />
   );
