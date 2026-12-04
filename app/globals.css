@@ -1878,3 +1878,172 @@
   opacity: 0.6;
 }
 
+
+/* ---------- Alert Triage demo (Calibrate section) ---------- */
+
+/*
+  Calibrate's Alert Triage demo in its phosphor theme: a control-room screen,
+  dark in both site themes. The palette is the demo's own, kept here as
+  custom properties so the component carries no hex values. Ink on the
+  background is 15:1 and the amber alarm colour 12:1.
+
+  Sizes are the demo's original pixel sizes. The whole composition is scaled
+  down as one piece by CalibrateVisual, so these stay as authored.
+*/
+.triage-demo {
+  --td-bg: #070907;
+  --td-ink: #5bff85;
+  --td-ink-mid: #2fc45c;
+  --td-ink-dim: #23a84e;
+  --td-ink-faint: #17542a;
+  --td-rule: #2a8f44;
+  --td-alarm: #ffc24d;
+
+  width: 860px;
+  padding: 22px 20px 24px;
+  background: var(--td-bg);
+  color: var(--td-ink);
+  font-family: var(--font-mono), ui-monospace, Menlo, Consolas, monospace;
+  font-size: 16px;
+  line-height: 1.5;
+  box-shadow: 0 18px 40px -12px rgb(0 0 0 / 0.45);
+}
+
+.triage-demo__ctl { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+.triage-demo__lab,
+.triage-demo__panel-lab,
+.triage-demo__count,
+.triage-demo__band-hd,
+.triage-demo__craft {
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--td-ink-dim);
+}
+.triage-demo__lab { letter-spacing: 0.12em; font-size: 10.5px; }
+.triage-demo__seg { display: flex; border: 1px solid var(--td-rule); }
+.triage-demo__seg > span {
+  font-size: 12.5px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;
+  color: var(--td-ink-mid); border-right: 1px solid var(--td-rule); padding: 8px 14px;
+}
+.triage-demo__seg > span:last-child { border-right: 0; }
+.triage-demo__seg > span[data-pressed="true"] { background: var(--td-ink); color: var(--td-bg); }
+.triage-demo__seg small {
+  display: block; font-size: 10.5px; font-weight: 400; letter-spacing: 0.04em; opacity: 0.8; margin-top: 3px;
+}
+.triage-demo__craft { font-size: 11px; letter-spacing: 0.12em; margin: 0 0 14px; }
+
+.triage-demo__pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+
+/* Each panel gets the demo's corner ticks. */
+.triage-demo__panel { position: relative; border: 1px solid var(--td-rule); }
+.triage-demo__panel::before {
+  content: ""; position: absolute; inset: -1px; pointer-events: none;
+  background:
+    linear-gradient(var(--td-ink), var(--td-ink)) 0 0 / 9px 1px no-repeat,
+    linear-gradient(var(--td-ink), var(--td-ink)) 0 0 / 1px 9px no-repeat,
+    linear-gradient(var(--td-ink), var(--td-ink)) 100% 0 / 9px 1px no-repeat,
+    linear-gradient(var(--td-ink), var(--td-ink)) 100% 0 / 1px 9px no-repeat,
+    linear-gradient(var(--td-ink), var(--td-ink)) 0 100% / 9px 1px no-repeat,
+    linear-gradient(var(--td-ink), var(--td-ink)) 0 100% / 1px 9px no-repeat,
+    linear-gradient(var(--td-ink), var(--td-ink)) 100% 100% / 9px 1px no-repeat,
+    linear-gradient(var(--td-ink), var(--td-ink)) 100% 100% / 1px 9px no-repeat;
+}
+.triage-demo__panel-lab {
+  border-bottom: 1px solid var(--td-rule); padding: 9px 13px; letter-spacing: 0.1em; font-size: 10.5px;
+}
+.triage-demo__body { padding: 14px 13px 13px; display: flex; flex-direction: column; gap: 12px; }
+
+.triage-demo__count {
+  display: flex; justify-content: space-between; align-items: baseline;
+  border-bottom: 1px solid var(--td-rule); padding-bottom: 7px; letter-spacing: 0.09em; font-size: 10.5px;
+}
+.triage-demo__count b { color: var(--td-ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.triage-demo__count b[data-alarm] { color: var(--td-alarm); }
+
+/* The flat list: every alarm the same weight, which is the anti-pattern. */
+.triage-demo__flood {
+  list-style: none; margin: 0; padding: 0; height: 236px; overflow: hidden;
+  border: 1px solid var(--td-ink-faint);
+}
+.triage-demo__flood li {
+  display: flex; gap: 9px; padding: 4px 8px; font-size: 11.5px; color: var(--td-alarm);
+  border-bottom: 1px solid var(--td-ink-faint); white-space: nowrap;
+}
+.triage-demo__flood time { opacity: 0.75; font-variant-numeric: tabular-nums; flex: none; }
+.triage-demo__flood span { overflow: hidden; text-overflow: ellipsis; }
+.triage-demo__caret {
+  display: inline-block; width: 0.55em; height: 1em; margin-left: 1px; vertical-align: -2px;
+  background: var(--td-alarm);
+}
+.triage-demo__note { font-size: 12px; color: var(--td-ink-faint); margin: 0; }
+
+/* The ranked view: position and colour carry the rank. */
+.triage-demo__rank { display: flex; flex-direction: column; gap: 10px; }
+.triage-demo__band { border: 1px solid var(--td-ink-faint); }
+.triage-demo__band-hd {
+  display: flex; justify-content: space-between; padding: 5px 9px;
+  border-bottom: 1px solid var(--td-ink-faint); letter-spacing: 0.1em; font-size: 10px;
+}
+.triage-demo__band--now { border-color: var(--td-alarm); }
+.triage-demo__band--now .triage-demo__band-hd { border-color: var(--td-alarm); color: var(--td-alarm); }
+.triage-demo__band-body { padding: 9px; }
+.triage-demo__item { font-size: 13px; font-weight: 600; color: var(--td-alarm); }
+.triage-demo__item time {
+  font-weight: 400; font-size: 11px; color: var(--td-ink-dim); margin-left: 6px; font-variant-numeric: tabular-nums;
+}
+.triage-demo__item small {
+  display: block; font-weight: 400; font-size: 11.5px; color: var(--td-ink-mid); margin-top: 4px;
+}
+.triage-demo__soon { list-style: none; margin: 0; padding: 0; }
+.triage-demo__soon li { font-size: 12px; color: var(--td-ink-mid); padding: 3px 0; }
+.triage-demo__group {
+  display: flex; gap: 8px; align-items: baseline; padding: 9px; font-size: 12px; color: var(--td-ink-dim);
+}
+.triage-demo__group b { font-weight: 600; color: var(--td-ink-mid); font-variant-numeric: tabular-nums; }
+.triage-demo__group em {
+  font-style: normal; margin-left: auto; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+}
+
+/*
+  The right side builds as alarms arrive: each band (and each "act soon"
+  line) rises into place when its alarm lands. Space is held for it from the
+  start, so the panel never jumps. Reduced motion never reaches this: the
+  component skips playback and renders everything with data-in="true".
+*/
+.triage-demo__band,
+.triage-demo__soon li {
+  transition: opacity 320ms ease-out, transform 320ms ease-out;
+}
+.triage-demo__band[data-in="false"],
+.triage-demo__soon li[data-in="false"] {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+/*
+  The Calibrate section's composition. The page still behind it is a light
+  screenshot in both site themes, so the placeholder and the quote card use
+  fixed light colours rather than the theme tokens. Card ink on card is
+  16:1.
+*/
+.calibrate-visual {
+  --cv-page: #eeede8;
+  --cv-page-ink: #6b6f76;
+  --cv-card: #f6f5f0;
+  --cv-card-ink: #16181c;
+}
+.calibrate-visual__page {
+  background: var(--cv-page);
+  color: var(--cv-page-ink);
+}
+.calibrate-visual__card {
+  margin: 0;
+  padding: 26px 24px;
+  background: var(--cv-card);
+  color: var(--cv-card-ink);
+  font-family: var(--font-display-serif), Georgia, serif;
+  font-size: 18.5px;
+  line-height: 1.55;
+  box-shadow: 0 10px 30px -10px rgb(0 0 0 / 0.25);
+}
+.calibrate-visual__card strong { font-weight: 600; }
