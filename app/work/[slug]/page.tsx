@@ -134,6 +134,7 @@ export default async function CaseStudyPage(props: PageProps<"/work/[slug]">) {
                 pending={meta.heroPending}
                 bleed={Boolean(meta.heroBackground)}
                 glow={meta.heroGlow !== false}
+                rounded={meta.heroRounded === true}
               />
             </div>
           </div>

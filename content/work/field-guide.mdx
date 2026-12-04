@@ -21,9 +21,11 @@ what: "A voice-first, offline-capable field data-collection system replacing 120
 summary: "An NIH-funded Pitt–WVU study in rural Appalachia. Participants traded health data for dental care, and the study was losing them to a 120+ question paper survey."
 hero: "/work/field-guide/hero-image.webp"
 # A photograph rather than cut-out artwork, so there is no background colour
-# to run as a band: the hero keeps its bordered, rounded frame. The glow is
+# to run as a band: the hero keeps its own frame. The glow is
 # off too — an opaque rectangle has no alpha silhouette for it to follow.
 heroGlow: false
+# Softens the photo's corners (4px). Other heroes stay square.
+heroRounded: true
 # `&heroAlt` is a YAML anchor. `visual.alt` below points back at it with
 # `*heroAlt`, so one description serves the hero and every row and card.
 heroAlt: &heroAlt "A man in a plaid shirt and ball cap, wearing headphones, holds a tablet in a clinic office with a window, a filing cabinet and a brochure rack behind him. The tablet shows the Social Connectivity section of the survey: a “Read Aloud” toggle switched on at the top left, a progress bar, the question “Do you feel alone or far away from your friends and family?” in large plain language, and five response buttons reading Never, Sometimes, Often, Very Often and Always, with Sometimes highlighted. A second person stands at his shoulder."

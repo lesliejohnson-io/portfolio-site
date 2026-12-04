@@ -88,6 +88,11 @@ export type WorkItem = {
    * follow, so it haloes a rectangle instead. Omit it and the glow stays.
    */
   heroGlow?: boolean;
+  /**
+   * Opt in to a 4px corner radius on the hero. Images are square-cornered by
+   * default; this is for a photograph that reads better with softened edges.
+   */
+  heroRounded?: boolean;
   /** Up to three measured outcomes. Only real numbers; never padded. */
   stats?: WorkStat[];
   /**
