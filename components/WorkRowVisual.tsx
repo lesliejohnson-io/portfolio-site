@@ -73,7 +73,7 @@ export default function WorkRowVisual({ visual }: { visual?: WorkVisual }) {
   */
   if (visual.type === "image") {
     return (
-      <div className="relative aspect-video overflow-hidden rounded-lg">
+      <div className="relative aspect-video overflow-hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={visual.src}
@@ -85,7 +85,7 @@ export default function WorkRowVisual({ visual }: { visual?: WorkVisual }) {
   }
 
   return (
-    <div className="relative aspect-video overflow-hidden rounded-lg border border-border bg-video-mat transition-colors group-hover:border-border-strong">
+    <div className="relative aspect-video overflow-hidden bg-video-mat">
       {reduceMotion ? (
         <img src={visual.poster} alt={visual.alt ?? ""} className={fit} />
       ) : (

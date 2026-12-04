@@ -99,7 +99,7 @@ function ShippedRow({ item, flip }: { item: WorkItem; flip: boolean }) {
             A fixed 5:3 frame so every row's image is the same height. Every
             image fills it (cover), cropped as needed, whatever its format.
           */
-          <div className="relative aspect-[5/3] overflow-hidden rounded-lg">
+          <div className="relative aspect-[5/3] overflow-hidden">
             <Image
               src={visual.src}
               alt={visual.alt}
