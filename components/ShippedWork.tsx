@@ -4,8 +4,8 @@ import Reveal from "@/components/Reveal";
 import { getFeaturedWorkItems, type WorkItem } from "@/lib/work";
 
 /**
- * "Some of the work I’ve shipped": the featured case studies as alternating
- * rows, image right then left, under a centred heading.
+ * "Case Studies": the featured case studies as alternating rows, image
+ * right then left, under a centred eyebrow.
  *
  * What's featured comes from `featured: true` in each study's frontmatter,
  * and the copy from its optional `home:` block (falling back to the study's
@@ -17,15 +17,17 @@ export default function ShippedWork() {
 
   return (
     <section id="work" aria-labelledby="shipped-work-title" className="container-wide scroll-mt-20 py-20 sm:py-28">
-      <header className="flex flex-col items-center gap-3 text-center">
-        <p className="font-mono text-xs uppercase tracking-[0.16em] text-accent">
-          Selected projects
-        </p>
+      {/*
+        The eyebrow is the section's only heading, so it is the h2 itself,
+        styled as a label. That keeps the outline in order (the rows are h3s)
+        and gives aria-labelledby its name.
+      */}
+      <header className="flex flex-col items-center text-center">
         <h2
           id="shipped-work-title"
-          className="font-display text-[clamp(28px,3.2vw,40px)] font-bold leading-tight tracking-[-0.02em] text-fg"
+          className="font-mono text-xs uppercase tracking-[0.16em] text-accent"
         >
-          Some of the work I’ve shipped.
+          Case Studies
         </h2>
       </header>
 
@@ -98,8 +100,10 @@ function ShippedRow({ item, flip }: { item: WorkItem; flip: boolean }) {
           /*
             A fixed 5:3 frame so every row's image is the same height. Every
             image fills it (cover), cropped as needed, whatever its format.
+            A 4px radius on the frame; overflow-hidden clips the image to it,
+            including while it scales up on hover.
           */
-          <div className="relative aspect-[5/3] overflow-hidden">
+          <div className="relative aspect-[5/3] overflow-hidden rounded-[4px]">
             <Image
               src={visual.src}
               alt={visual.alt}
