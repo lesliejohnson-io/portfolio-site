@@ -2,8 +2,6 @@
 
 import dynamic from "next/dynamic"
 import { motion, MotionConfig, type Variants } from "motion/react"
-import { sendGAEvent } from "@next/third-parties/google"
-import { CONTACT_MAILTO } from "@/lib/contact"
 import { DEFAULT_CONFIG } from "@/lib/messageScheduler"
 
 /*
@@ -115,7 +113,7 @@ export default function HeroField() {
               className="flex max-w-[520px] flex-col gap-3 text-[clamp(16px,1.2vw,18px)] leading-[1.5] text-hero-field-subline"
             >
               <p>
-                Health research, financial services, command-and-control autonomy.
+                In a rural clinic, a payments platform, and an autonomy console.
               </p>
               <p className="font-semibold text-hero-field-label">I design it, build it, and ship it.</p>
             </motion.div>
@@ -125,27 +123,16 @@ export default function HeroField() {
               pointer through it); the button has to opt back in to be clicked.
             */}
             <motion.div variants={item} className="flex flex-wrap items-center gap-3 pt-2">
-              <a
-                href="#work"
-                className="pointer-events-auto inline-flex items-center gap-2 rounded-md border border-hero-field-cta bg-hero-field-cta px-4 py-2.5 text-[15px] font-semibold text-hero-field-cta-fg transition-[filter] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hero-field-label"
-              >
-                See the work
-              </a>
               {/*
-                The secondary action: an outline in the button's fill colour,
-                the same size as "See the work" but unfilled, so it reads as
-                second to it. On hover it fills, like the outline buttons
-                further down the page. Opens a mail draft, as
-                the About page's "Get in touch" does, and fires the same
-                `email_click` event tagged location: "hero". The arrow nudges
-                right on hover; motion-safe skips that under reduced motion.
+                The arrow nudges right on hover; motion-safe skips that under
+                reduced motion. The email action lives in the nav's Contact
+                button and the footer, so the hero keeps a single CTA.
               */}
               <a
-                href={CONTACT_MAILTO}
-                onClick={() => sendGAEvent("event", "email_click", { location: "hero" })}
-                className="group pointer-events-auto inline-flex items-center gap-2 rounded-md border border-hero-field-cta px-4 py-2.5 text-[15px] font-semibold text-hero-field-cta transition-colors hover:bg-hero-field-cta hover:text-hero-field-cta-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hero-field-cta"
+                href="#work"
+                className="group pointer-events-auto inline-flex items-center gap-2 rounded-md border border-hero-field-cta bg-hero-field-cta px-4 py-2.5 text-[15px] font-semibold text-hero-field-cta-fg transition-[filter] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hero-field-label"
               >
-                Let’s talk
+                See the work
                 <span
                   aria-hidden="true"
                   className="motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5"
