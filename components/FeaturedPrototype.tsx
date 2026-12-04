@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import ScrollReveal from "@/components/ScrollReveal";
 
 /*
@@ -10,7 +11,7 @@ const CONSOLE_HREF = "https://sarconsole.lesliejohnson.io/";
 /**
  * The section straight after the hero: one prototype, shown big.
  *
- * A short left-aligned intro (eyebrow, one-sentence description, a link) sits
+ * A short left-aligned intro (eyebrow, one-sentence description, two buttons) sits
  * over a full-width screenshot of the search-and-rescue console. The image
  * runs edge to edge rather than inside container-wide, so the console reads
  * as a working product at close to its real size, not as a thumbnail.
@@ -40,7 +41,7 @@ export default function FeaturedPrototype() {
         */}
         <ScrollReveal className="flex flex-col items-start gap-5">
           <p className="font-mono text-xs uppercase tracking-[0.16em] text-hero-field-cta">
-            Live prototype · 2026
+            Concept · Physical AI
           </p>
           <h2
             id="featured-prototype-title"
@@ -49,21 +50,37 @@ export default function FeaturedPrototype() {
             A command-and-control console where the autonomy proposes, the
             operator decides, and every coverage gap is visible up front.
           </h2>
-          <a
-            href={CONSOLE_HREF}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group mt-1 inline-flex items-center gap-2 rounded-sm text-[17px] font-medium text-hero-field-cta underline-offset-4 hover:underline"
-          >
-            Open the console
-            <span className="sr-only"> (opens in a new tab)</span>
-            <span
-              aria-hidden="true"
-              className="transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none"
+          {/*
+            Two actions side by side, the same size and shape as the "Read
+            the case study" buttons in the rows below: filled for the primary
+            (the live console), outlined with the arrow for the secondary.
+            The rows use --accent on the page background; this band is dark in
+            both themes, so the colours come from the --hero-field-* tokens
+            measured against it instead.
+          */}
+          <div className="mt-1 flex flex-wrap items-center gap-3">
+            <a
+              href={CONSOLE_HREF}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-3 rounded-md border border-hero-field-cta bg-hero-field-cta px-4 py-2.5 text-[15px] font-medium text-hero-field-cta-fg transition-[filter] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hero-field-label motion-reduce:transition-none"
             >
-              →
-            </span>
-          </a>
+              Open the console
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+            <Link
+              href="/work/mixed-asset-area-tasking"
+              className="group inline-flex items-center gap-3 rounded-md border border-hero-field-cta px-4 py-2.5 text-[15px] font-medium text-hero-field-label transition-colors hover:bg-hero-field-cta hover:text-hero-field-cta-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hero-field-label motion-reduce:transition-none"
+            >
+              Read the case study
+              <span
+                aria-hidden="true"
+                className="transition-transform duration-200 ease-out group-hover:translate-x-1 motion-reduce:transition-none"
+              >
+                →
+              </span>
+            </Link>
+          </div>
         </ScrollReveal>
       </div>
 

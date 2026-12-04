@@ -14,6 +14,7 @@ export default function CaseStudyHero({
   pending,
   bleed = false,
   glow = true,
+  rounded = false,
 }: {
   src?: WorkItem["hero"];
   alt?: string;
@@ -29,12 +30,14 @@ export default function CaseStudyHero({
    * follow — it would ring the image's rectangle instead of lighting anything.
    */
   glow?: boolean;
+  /** A 4px corner radius, from the study's `heroRounded`. */
+  rounded?: boolean;
 }) {
   const lift = glow ? "hero-glow" : "";
   // Square corners and no border on the image itself, as on every visual.
   const frame = bleed
     ? "aspect-[16/9] w-full sm:aspect-[2/1]"
-    : "aspect-[16/9] w-full overflow-hidden sm:aspect-[2/1]";
+    : `aspect-[16/9] w-full overflow-hidden sm:aspect-[2/1]${rounded ? " rounded-[4px]" : ""}`;
 
   if (!src) {
     return (

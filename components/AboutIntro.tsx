@@ -1,9 +1,10 @@
 import Image from "next/image";
-import MailtoLink from "@/components/MailtoLink";
+import Link from "next/link";
 
 /**
- * A short about-me on the home page: a claim-led heading, two paragraphs,
- * and a "Let’s talk" link, beside a portrait. The full story stays on /about.
+ * A short about-me on the home page: a claim-led heading, three paragraphs,
+ * and a "The long version" link to /about, beside a portrait. It leads into
+ * the Calibrate section that follows it on the page.
  *
  * To change the portrait, replace /public/images/leslie-johnson.jpg (or
  * point `src` at a new file) and update the alt text to match.
@@ -22,41 +23,39 @@ export default function AboutIntro() {
               id="about-intro-title"
               className="font-display text-[clamp(24px,2.3vw,30px)] font-bold leading-tight tracking-[-0.02em] text-fg"
             >
-              Minding the gap.
+              Autonomy doesn’t fail loudly.
             </h2>
             <div className="mt-5 flex flex-col gap-5 text-[17px] leading-relaxed text-fg-secondary">
               <p>
-                In grad school I read about a radiation therapy machine that burned a patient, over
-                and over, because the operator in the next room couldn’t see what the machine was
-                doing. That idea has stayed with me: the distance between what a system knows and
-                what the person responsible for it can see.
+                A radiation therapy machine burned a patient over and over. The operator was in the
+                next room, watching a screen that showed nothing wrong.
               </p>
               <p>
-                I’ve worked on it in a rural clinic, where the brief was one sentence and the answer
-                took a month in the field. I’ve worked on it in regulated fintech, as the only
-                designer on the product. Now I work on it in autonomy, where a wrong read costs
-                more.
+                I read about it in grad school, and every project since has been the same problem:
+                what the system knows versus what the person responsible can see. Speech interfaces
+                at a biomedical informatics center. A voice-first survey instrument for a rural
+                health study. Dashboards and a design system for a regulated payments platform. Now
+                operator consoles for autonomous systems, designed and built in code.
               </p>
               <p>
-                Somewhere along the way I started writing the gaps down. Calibrate is that library.
-                Each pattern starts with a real failure and gives a structure for closing the gap
-                that caused it.
+                It fails while someone is watching the wrong screen. The patterns I kept collecting
+                are below, I call them Calibrate.
               </p>
             </div>
-            <MailtoLink
-              location="about-intro"
+            <Link
+              href="/about"
               // Same outline button as "Read the case study" in ShippedWork,
               // minus the stretched-link overlay: this one is only the button.
               className="group mt-7 inline-flex items-center gap-3 rounded-md border border-accent px-4 py-2.5 text-[15px] font-medium text-fg transition-colors hover:bg-accent hover:text-accent-fg motion-reduce:transition-none"
             >
-              Let’s talk
+              The long version
               <span
                 aria-hidden="true"
                 className="transition-transform duration-200 ease-out group-hover:translate-x-1 motion-reduce:transition-none"
               >
                 →
               </span>
-            </MailtoLink>
+            </Link>
           </div>
 
           {/*

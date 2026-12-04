@@ -34,15 +34,16 @@ const archivo = Archivo({
 
 /*
   The site's only serif, replacing Newsreader: the About lead paragraph at 400
-  and the pull quotes on the Library page at 600. Italic only — both uses
-  are italic, so there is no reason to ship the upright faces. Both weights are
+  and the pull quotes on the Library page at 600, both italic. Upright too
+  since December 2026, for the Calibrate section's pull quote and numbers
+  line on the home page. Both weights are
   loaded rather than leaving the browser to synthesize the heavier one: faux
   bold smears a high-contrast serif like this, thickening the hairlines along
   with the stems.
 */
 const cormorantGaramond = Cormorant_Garamond({
   subsets: ["latin"],
-  style: ["italic"],
+  style: ["normal", "italic"],
   weight: ["400", "600"],
   variable: "--font-cormorant-garamond",
   display: "swap",
