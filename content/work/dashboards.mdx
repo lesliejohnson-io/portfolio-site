@@ -43,6 +43,25 @@ stats:
   - value: "20"
     unit: "hrs/month"
     label: "Staff time saved"
+# Rendered by <TradeOffs /> under "Trade-offs". Only decisions where something
+# was genuinely given up; scoping and placement calls stay in Approach.
+tradeOffs:
+  - context: "Agency ranking"
+    chose: "The compliance limit sits above the ranking, not beside it"
+    cost: "The highest-returning agency on the list is excluded. A client reading for return alone sees a recommendation that leaves money on the table."
+    result: "A conduct breach cannot be traded against recovery rate, and the exclusion is shown with its reason rather than applied silently."
+  - context: "Placement decision"
+    chose: "One recommended agency per tier instead of a ranked field of six"
+    cost: "The screen takes a position. Where two agencies tie on net back, one is still named on a present-value tiebreak a client might weigh differently, and the rest of the field drops to the charts below."
+    result: "The screen answers the decision a client actually makes, which is where to place the next batch of accounts."
+  - context: "Performance triangle"
+    chose: "Color encodes distance from the peer cohort, not the recovery rate itself"
+    cost: "Absolute recovery is no longer readable from color. A cohort that recovers well in absolute terms can still shade orange when its peers at the same age did better."
+    result: "Color carries the comparison instead of restating cohort age, which the layout already shows."
+  - context: "Headline metric"
+    chose: "Seasoned recovery rate as the headline, raw rate beside it"
+    cost: "Two numbers where a dashboard convention wants one, and both need a definition on screen."
+    result: "Program performance and cash recovered to date are different questions, and neither gets answered with the wrong number."
 ---
 
 {/*
@@ -159,19 +178,13 @@ On mobile the platform loaded outdated styles, and tracing it turned up so many 
 
 It paid off three ways. The rebrand changed once at the system level instead of page by page. Color and type combinations were verified accessible inside the system, so no screen needed a contrast audit after the fact. And because components arrived tested, each new screen was mostly assembly.
 
-*[Visual: The component library: a sheet of RecoveryDesk components (figure tiles, triangle cells, gauges, semester chips, lookup) with their states.]*
+{/* Hidden until the export exists. To show the placeholder again, unwrap this
+    back to a plain *[Visual: …]* paragraph.
+*[Visual: The component library: a sheet of RecoveryDesk components (figure tiles, triangle cells, gauges, semester chips, lookup) with their states.]* */}
 
-## Key decisions and trade-offs
+## Trade-offs
 
-| Decision | Why | Result |
-| --- | --- | --- |
-| Self-serve dashboards over ordered reports | Every question cost a form and a 24-hour wait | Report orders stopped |
-| Five dashboards, everything else ad hoc | Five reports carried most of the demand | Clients ran one-offs themselves |
-| Seasoned rate as headline, raw rate beside it | One rate answers performance, the other answers cash to date | Neither question answered with the wrong number |
-| Shade the triangle on distance from peers | Raw rate mostly restates age, which the layout already shows | Color carries the comparison the layout can’t |
-| Recommend an agency, don’t rank six | The client’s decision is where to place next | The screen answers the question asked of it |
-| Compliance limit above the ranking | A conduct breach isn’t a trade-off against return | Highest-returning agency correctly excluded |
-| Account lookup in the top bar | Clients look up accounts from wherever they are | No navigating to a screen first |
+<TradeOffs />
 
 ## Outcomes
 

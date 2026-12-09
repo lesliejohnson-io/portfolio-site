@@ -2,6 +2,8 @@ import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
 
+import type { TradeOff } from "@/components/case-study/TradeOffs";
+
 export type WorkItem = {
   slug: string;
   order: number;
@@ -104,6 +106,12 @@ export type WorkItem = {
    * dropped when it is set, since these figures are not the measured ones.
    */
   stripStats?: WorkStat[];
+  /**
+   * Decisions where something was genuinely given up, rendered by
+   * `<TradeOffs />` in the body. Kept in frontmatter, like `stats`, because
+   * the MDX renderer strips JavaScript expressions from component props.
+   */
+  tradeOffs?: TradeOff[];
 };
 
 export type WorkHome = {
