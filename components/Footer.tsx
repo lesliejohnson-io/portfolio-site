@@ -97,6 +97,35 @@ export default function Footer() {
             </a>
           </div>
         </div>
+
+        <div className="mt-10 grid gap-4 border-t border-hero-field-subline/50 pt-3 text-sm md:grid-cols-2 md:items-center md:gap-6">
+          <p>&copy; {year} Leslie Johnson</p>
+          <div className="flex items-center justify-between gap-4">
+            <p className="text-hero-field-label">
+              Built with Next.js, React, Three.js and Tailwind
+            </p>
+            <div className="-mx-2 flex items-center gap-1">
+              <a
+                href="https://github.com/lesliejohnson-io"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub (opens in a new tab)"
+                className={icon}
+              >
+                <GitHubIcon className="h-5 w-5" />
+              </a>
+              <a
+                href="https://linkedin.com/in/lesliejohnson-ux"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn (opens in a new tab)"
+                className={icon}
+              >
+                <LinkedInIcon className="h-5 w-5" />
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
     </footer>
   );
