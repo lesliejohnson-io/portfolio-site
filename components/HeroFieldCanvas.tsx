@@ -379,6 +379,34 @@ export default function HeroFieldCanvas() {
     }
 
     /*
+      The same front taper, for the message lights.
+
+      The grid lines and the ambient nodes both die away at the front edge;
+      the message lights were the only things on the field that did not. They
+      arrive at msg_y_to (7000) still at the scheduler's full opacity, below
+      even the ambient stream's fade-out, and they are the largest points on
+      the field — a human light is node_size * 1.7 with sizeAttenuation on.
+
+      What that produced was the opposite of the argument. The light nearest
+      the camera was the brightest thing on screen whether or not it needed
+      anyone, and front_band's blur made it worse rather than better: under
+      additive blending a blur spreads a bright point's light instead of
+      reducing it, so the nearest light bloomed into a smear that out-shone
+      the one message actually waiting on a person.
+
+      Longer than the lines' 80px because this is tapering a wide glow rather
+      than a hairline — at 80px the light would still be at full strength
+      when it is already a palm-sized disc.
+
+      Screen space, for the reason the comment above front_fade_px gives: a
+      fixed world distance is most of the band at the front and nothing at
+      the horizon.
+    */
+    const msg_front_fade_px = 190
+    const frontTaper = (y: number) =>
+      smoothstep(0, msg_front_fade_px, size.h - screenYAt(y))
+
+    /*
       Every vertex in a row fades the same amount, and a row only moves on
       screen when the band is resized, so the fade is cached per row rather
       than projected for each of the 22,000 vertices.
@@ -978,13 +1006,25 @@ export default function HeroFieldCanvas() {
         const wx = ((target_x - x0) / (x1 - x0)) * 10000
         const wz = heightAt(wx, wy, time) + node_lift
 
+        /*
+          The light tapers at the front edge; the label does not.
+
+          Deliberately split. The glow is ambient — its job is to say
+          something is there, and once it is close enough to bloom it has
+          already said it. The words are the payload, and they are most
+          readable at exactly the moment the glow is loudest, so dimming them
+          together would cost the reading to fix the blooming. The label
+          keeps its own dot in the overlay, so the pairing survives the glow
+          going quiet.
+        */
         const set = m.kind === "human" ? human_points : auto_points
+        const glow_opacity = m.opacity * frontTaper(wy)
         set.pos[i * 3] = wx
         set.pos[i * 3 + 1] = wy
         set.pos[i * 3 + 2] = wz
-        set.col[i * 3] = label_color.r * m.opacity
-        set.col[i * 3 + 1] = label_color.g * m.opacity
-        set.col[i * 3 + 2] = label_color.b * m.opacity
+        set.col[i * 3] = label_color.r * glow_opacity
+        set.col[i * 3 + 1] = label_color.g * glow_opacity
+        set.col[i * 3 + 2] = label_color.b * glow_opacity
 
         v.set(wx, wy, wz)
         field.localToWorld(v)

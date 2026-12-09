@@ -6,6 +6,7 @@ import { Figure } from "@/components/mdx/Figure";
 import StatRow from "@/components/case-study/StatRow";
 import SurveyTimeline from "@/components/case-study/SurveyTimeline";
 import FatigueChart from "@/components/case-study/FatigueChart";
+import TradeOffs from "@/components/case-study/TradeOffs";
 import type { WorkItem } from "@/lib/work";
 import { slugify } from "@/lib/headings";
 
@@ -113,6 +114,8 @@ export function caseStudyComponents(
     StatRow: () => <StatRow stats={meta.stats} id="how-we-measured" />,
     SurveyTimeline,
     FatigueChart,
+    TradeOffs: () =>
+      meta.tradeOffs?.length ? <TradeOffs items={meta.tradeOffs} /> : null,
     TableNote,
   };
 }

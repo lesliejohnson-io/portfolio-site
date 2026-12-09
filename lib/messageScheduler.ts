@@ -88,10 +88,33 @@ export interface SchedulerConfig {
       holdUntil: number;
       /** Peak opacity. */
       peak: number;
+      /**
+       * Opacity at the end of the fade-in, before the hold begins. Omit and
+       * the message simply holds at `peak`, as it always did.
+       *
+       * Set below `peak` and the hold becomes a climb instead of a plateau:
+       * the message arrives quiet and brightens the longer it goes
+       * unanswered. That is the argument the field exists to make — the
+       * machine does not escalate on its own, it holds at full confidence
+       * and waits, so the waiting is the only thing that can get louder.
+       */
+      from?: number;
     }
   >;
   /** Hard cap on simultaneous messages. */
   maxActive: number;
+  /**
+   * Hard cap on simultaneous messages OF ONE KIND.
+   *
+   * `human: 1` is the whole hero in one line: eleven are fine and ONE isn't.
+   * Two full-white messages on the field at once and the page is showing an
+   * alert list, which is the thing the headline argues against.
+   *
+   * Enforced in state rather than left to the rotation's spacing, because
+   * spacing only holds while travel time, interval and rotation agree. Tune
+   * any one of those and the guarantee quietly dies.
+   */
+  maxConcurrent: Partial<Record<MessageKind, number>>;
   /** Don't repeat a string until this many others have gone by. */
   noRepeatWindow: number;
   /** Time multiplier while the user is hovering. <1 slows the field. */
@@ -138,11 +161,18 @@ export const DEFAULT_CONFIG: SchedulerConfig = {
   baseInterval: 2.8,
   jitter: 0.15,
 
-  // auto, auto, human, auto, human
-  // First human-required message lands at roughly 8s, second at ~14s.
-  // Shorten to ['auto','human','auto','auto','human'] if the hero is
-  // getting less attention than that.
-  rotation: ['auto', 'auto', 'human', 'auto', 'human'],
+  // auto, auto, human, auto, auto
+  //
+  // One 'human' per cycle. The old rotation carried two, at indices 2 and 4
+  // — two emissions apart, so ~5.6s at a 2.8s interval. A human message
+  // lives 11s and holds at peak until 10.1s of that, so the second one
+  // spawned while the first still had ~5s of full white left. Two
+  // needs-a-person messages, every single cycle, by construction.
+  //
+  // At one per cycle they land ~14s apart, clear of the 11s lifetime. The
+  // guard in emit() is what actually enforces it; this just keeps the
+  // cadence from fighting the guard on every pass.
+  rotation: ['auto', 'auto', 'human', 'auto', 'auto'],
 
   lanes: 5,
   laneCooldown: 4.5,
@@ -158,11 +188,14 @@ export const DEFAULT_CONFIG: SchedulerConfig = {
   },
 
   fade: {
-    human: { in: 0.5, holdUntil: 0.92, peak: 1.0 },
+    // Arrives at 0.55 and climbs to full white across the hold: the patience
+    // curve. Drop `from` to go back to a flat plateau at peak.
+    human: { in: 0.5, holdUntil: 0.92, peak: 1.0, from: 0.55 },
     auto: { in: 0.8, holdUntil: 0.3, peak: 0.45 },
   },
 
   maxActive: 4,
+  maxConcurrent: { human: 1 },
   noRepeatWindow: 5,
   hoverTimeScale: 0.25,
 };
@@ -185,14 +218,25 @@ function mulberry32(seed: number): () => number {
 
 function computeOpacity(m: ActiveMessage, cfg: SchedulerConfig): number {
   const f = cfg.fade[m.kind];
+  // Where the fade-in lands. Without `from` this is `peak` and every branch
+  // below collapses to the flat hold this function always had.
+  const arrival = f.from ?? f.peak;
   const holdEnd = m.lifetime * f.holdUntil;
 
+  // Coming up.
   if (m.age < f.in) {
-    return f.peak * (m.age / f.in);
+    return arrival * (m.age / f.in);
   }
+
+  // Holding. Flat at peak, or climbing from `arrival` to it.
   if (m.age < holdEnd) {
-    return f.peak;
+    if (arrival === f.peak) return f.peak;
+    const t = (m.age - f.in) / Math.max(0.0001, holdEnd - f.in);
+    return arrival + (f.peak - arrival) * Math.min(1, Math.max(0, t));
   }
+
+  // Going. Always from peak, so it leaves at its loudest rather than
+  // stepping down before it starts to fade.
   const outDuration = Math.max(0.0001, m.lifetime - holdEnd);
   const t = (m.age - holdEnd) / outDuration;
   return f.peak * Math.max(0, 1 - t);
@@ -245,6 +289,12 @@ export function createMessageScheduler(
     return -1;
   }
 
+  function countOfKind(kind: MessageKind): number {
+    let n = 0;
+    for (const m of active) if (m.kind === kind) n++;
+    return n;
+  }
+
   function pickCopy(kind: MessageKind): MessageCopy {
     const pool = byKind[kind];
     const eligible = pool.filter((m) => !recentTexts.includes(m.text));
@@ -253,7 +303,21 @@ export function createMessageScheduler(
   }
 
   function emit(): void {
-    const kind = cfg.rotation[rotationIndex % cfg.rotation.length];
+    let kind = cfg.rotation[rotationIndex % cfg.rotation.length];
+
+    /*
+      One at a time, per kind. If the rotation calls for a message of a kind
+      that is already at its cap, send a routine one instead and DON'T
+      advance the rotation — the message that was due is still owed, and
+      lands on the next emission after the field clears.
+
+      Substituting rather than skipping keeps the cadence steady: the field
+      never goes quiet waiting for a slot to open.
+    */
+    const cap = cfg.maxConcurrent?.[kind];
+    const held = cap !== undefined && countOfKind(kind) >= cap;
+    if (held) kind = 'auto';
+
     const lane = claimLane();
 
     // No free lane. Hold the rotation where it is and try again shortly,
@@ -264,7 +328,7 @@ export function createMessageScheduler(
     }
 
     const copy = pickCopy(kind);
-    rotationIndex++;
+    if (!held) rotationIndex++;
 
     recentTexts.push(copy.text);
     if (recentTexts.length > cfg.noRepeatWindow) recentTexts.shift();

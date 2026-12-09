@@ -2,11 +2,12 @@ import MailtoLink from "@/components/MailtoLink";
 import { GitHubIcon, LinkedInIcon } from "@/components/SocialIcons";
 
 /*
-  The site footer: a dark band in both themes, in two rows on one two-column
-  grid. Top: the point of view on the left, the role being looked for and
-  the email button on the right. Bottom, under a hairline: copyright on the
-  left; colophon and icon links in the right column. Sharing one grid is what
-  lines the colophon up under the button. Everything stacks on phones.
+  The site footer: a dark band in both themes. Top block on one two-column
+  grid: the headline, point of view and email button stacked on the left, and
+  a build note (the colophon) on the right. The headline sits in its own grid
+  row, so the build note starts on the same line as the paragraph however the
+  headline wraps. Bottom, under a hairline: copyright left, icon links right.
+  Everything stacks on phones, with the build note last.
 
   The button uses the dark band's own accent (--hero-field-cta) rather than
   a teal: the site moved off teal in October 2026 because it was hard to
@@ -21,24 +22,20 @@ export default function Footer() {
   return (
     <footer className="bg-footer-bg text-hero-field-subline">
       <div className="container-wide pb-12 pt-16">
-        <div className="grid gap-10 md:grid-cols-2 md:gap-6">
-          <div className="max-w-[28rem]">
-            <h2 className="font-display text-[1.75rem] font-black leading-tight tracking-[-0.01em] text-hero-field-label">
-              Attention is the bottleneck.
-            </h2>
-            <p className="mt-4 text-[15px] leading-[1.9]">
-              Add enough alerts and the operator stops reading them. That isn’t
-              a user problem. It’s a design failure. I build systems that earn
-              the right to interrupt, and that know what to say once they have
-              it.
-            </p>
-          </div>
+        <div className="grid gap-x-6 md:grid-cols-2">
+          <h2 className="font-display text-[1.75rem] font-black leading-tight tracking-[-0.01em] text-hero-field-label md:col-span-2">
+            Attention is the bottleneck.
+          </h2>
 
-          <div className="md:pt-8">
-            <p className="text-[15px] font-semibold leading-[1.9] text-hero-field-label">
-              Looking for a senior product design role in physical AI.
-              <br />
-              Pittsburgh or remote.
+          <div className="mt-4">
+            {/* 65ch keeps the paragraph at a reading measure on wide screens. */}
+            <p className="max-w-[65ch] text-[15px] leading-[1.9]">
+              Add enough alerts and the operator stops reading them. That isn’t
+              a user problem, it’s a design failure. I build systems that
+              interrupt only when it matters, and say something useful when
+              they do. I’m looking for a senior product design role in
+              physical AI, in Pittsburgh or remote. If you’ve got something
+              worth the interruption, take it.
             </p>
             <MailtoLink
               location="footer"
@@ -61,6 +58,43 @@ export default function Footer() {
               Interrupt me
               <span aria-hidden="true">→</span>
             </MailtoLink>
+          </div>
+
+          {/*
+            The build note, one step below the paragraph and in the band's
+            secondary text colour, so it reads as a colophon rather than a
+            second argument.
+          */}
+          <p className="mt-10 max-w-[60ch] text-sm leading-[1.9] text-hero-field-metric md:mt-4">
+            This site started as Figma layouts and got built in Claude Code,
+            with the Figma MCP server passing the design context straight into
+            the editor. Next.js and React, Three.js for the hero, Tailwind for
+            the system. Type is Archivo and Source Sans 3. I designed it and I
+            shipped it.
+          </p>
+        </div>
+
+        <div className="mt-10 flex items-center justify-between gap-4 border-t border-hero-field-subline/50 pt-3 text-sm">
+          <p>&copy; {year} Leslie Johnson</p>
+          <div className="-mx-2 flex items-center gap-1">
+            <a
+              href="https://github.com/lesliejohnson-io"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub (opens in a new tab)"
+              className={icon}
+            >
+              <GitHubIcon className="h-5 w-5" />
+            </a>
+            <a
+              href="https://linkedin.com/in/lesliejohnson-ux"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn (opens in a new tab)"
+              className={icon}
+            >
+              <LinkedInIcon className="h-5 w-5" />
+            </a>
           </div>
         </div>
 
